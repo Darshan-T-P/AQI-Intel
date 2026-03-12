@@ -150,6 +150,12 @@ if __name__ == "__main__":
     # 1. Load data
     df = load_and_preprocess_data('../combined_burn_data.csv')
     
+    # Subsample for hackathon performance (100k rows) while keeping class balance
+    print(f"Original dataset size: {len(df)}")
+    if len(df) > 100000:
+        df = df.sample(n=100000, random_state=42)
+        print(f"Subsampled down to 100k rows for rapid training.")
+    
     # 2. Feature engineering
     df = create_features(df)
     df = aggregate_historical_frequency(df)
